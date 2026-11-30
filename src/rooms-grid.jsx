@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import './rooms-grid.css'
 import rooms from './data/rooms.js'
 
