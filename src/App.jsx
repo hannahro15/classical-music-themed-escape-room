@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route } from 'react-router'
 import './App.css'
 import HomePage from './components/home.jsx'
 import RoomsGrid from './rooms-grid.jsx'
