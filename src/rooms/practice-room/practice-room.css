@@ -53,15 +53,18 @@
 .sheet-music-hotspot {
   top: 38%;
   left: 53%;
-  width: 12%;
+  width: 13.5%;
   height: 12%;
 }
 
+/* The keys are a long thin strip, so use a rounded rectangle:
+   an ellipse would miss the keys at both ends */
 .keyboard-hotspot {
-  top: 50%;
-  left: 32%;
-  width: 38%;
-  height: 8%;
+  top: 50.5%;
+  left: 41%;
+  width: 30%;
+  height: 3.5%;
+  border-radius: 8px;
 }
 
 .violin-hotspot {
