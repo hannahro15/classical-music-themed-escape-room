@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting to Classical Music Escape Room</title>
+    <script>
+      /* GitHub Pages does not recognise React Router routes, so it serves
+        this 404 page when someone refreshes or directly opens an app route.
+        // Redirect the visitor to index.html while preserving their original URL. */
+
+      // Keep the repository name in the URL because the app is hosted
+      // in a GitHub Pages project subdirectory, not at the domain root.
+      const pathSegmentsToKeep = 1
+
+      const base =
+        location.pathname
+          .split('/')
+          .slice(0, 1 + pathSegmentsToKeep)
+          .join('/') + '/'
+
+      const redirect = new URL(base, location.origin)
+      // Store the original path, query string and hash so index.html
+      // can restore the requested route before React Router loads.
+      redirect.searchParams.set(
+        '__spa_redirect',
+        location.pathname + location.search + location.hash,
+      )
+      // Redirect to the application entry point.
+      location.replace(redirect.href)
+    </script>
+  </head>
+
+  <body>
+    <p>
+      Redirecting to the game. If you are not redirected, please
+      <a href="/classical-music-themed-escape-room/">return to the home page</a>
+      and make sure JavaScript is enabled.
+    </p>
+  </body>
+</html>

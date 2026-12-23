@@ -10,8 +10,21 @@
       content="A free online escape room for classical music fans. Solve music theory puzzles, from scales to key signatures, to escape rooms inspired by classical music."
     />
     <title>Classical Music Escape Room</title>
-    <script type="module" crossorigin src="/classical-music-themed-escape-room/assets/index-D8nOnzgS.js"></script>
-    <link rel="stylesheet" crossorigin href="/classical-music-themed-escape-room/assets/index-rSmGcU44.css">
+    <script>
+      // Restore GitHub Pages deep links before BrowserRouter reads the URL
+      const params = new URLSearchParams(location.search)
+      const redirect = params.get('__spa_redirect')
+      if (
+        params.size === 1 &&
+        redirect &&
+        redirect.startsWith(location.pathname) &&
+        location.pathname.endsWith('/')
+      ) {
+        history.replaceState(null, '', redirect)
+      }
+    </script>
+    <script type="module" crossorigin src="/classical-music-themed-escape-room/assets/index-Bj6tNzfO.js"></script>
+    <link rel="stylesheet" crossorigin href="/classical-music-themed-escape-room/assets/index-Bi6vNzPc.css">
   </head>
   <body>
     <noscript>
