@@ -13,6 +13,18 @@
   min-height: 44px;
   transform: translate(-50%, var(--offset-y, -50%));
   touch-action: manipulation;
+  animation: hotspot-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes hotspot-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 6px rgba(255, 0, 0, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.7);
+  }
 }
 
 .hotspot:hover {
@@ -38,6 +50,12 @@
   outline: 3px solid #005fcc;
   outline-offset: 3px;
 }
+@media (prefers-reduced-motion: reduce) {
+  .hotspot {
+    animation: none;
+  }
+}
+
 @media (forced-colors: active) {
   .hotspot {
     border: 2px solid ButtonText;

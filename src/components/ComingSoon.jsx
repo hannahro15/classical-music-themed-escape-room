@@ -1,6 +1,8 @@
+import { useRef } from 'react'
 import { Link, useParams } from 'react-router'
 import rooms from '../data/rooms'
 import { useGameProgress } from '../progress/useGameProgress'
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
 import SaveWarning from './SaveWarning'
 import styles from './ComingSoon.module.css'
 
@@ -8,10 +10,12 @@ function ComingSoon() {
   const { roomId } = useParams()
   const { canSave } = useGameProgress()
   const room = rooms.find((item) => item.id === roomId)
+  const revealRef = useRef(null)
+  useRevealOnScroll(revealRef)
 
   return (
-    <main className={styles.comingSoonPage}>
-      <div className={styles.comingSoonContent}>
+    <main className={styles.comingSoonPage} ref={revealRef}>
+      <div className={`${styles.comingSoonContent} reveal`}>
         {room ? (
           <>
             <span className={styles.comingSoonLabel}>Coming soon</span>

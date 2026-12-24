@@ -42,3 +42,36 @@ button,
 input {
   font: inherit;
 }
+
+/* Scroll-reveal animations (used with useRevealOnScroll) */
+.reveal {
+  opacity: 0;
+}
+
+.reveal-visible {
+  opacity: 1;
+  animation: reveal-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+  }
+
+  .reveal-visible {
+    animation: none;
+  }
+}
