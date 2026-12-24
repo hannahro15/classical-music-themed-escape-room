@@ -30,9 +30,15 @@ function redirectFromNotFound(path) {
   return new URL(location.replace.mock.calls[0][0])
 }
 
-function restoreAtIndex(url) {
+function restoreAtIndex(url, SearchParamsClass = URLSearchParams) {
   const history = { replaceState: vi.fn() }
-  runInNewContext(indexScript, { location: url, history, URLSearchParams })
+
+  runInNewContext(indexScript, {
+    location: url,
+    history,
+    URLSearchParams: SearchParamsClass,
+  })
+
   return history.replaceState
 }
 
@@ -53,6 +59,20 @@ describe('GitHub Pages deep links', () => {
     )
   })
 
+  it('restores direct links when URLSearchParams.size is unavailable', () => {
+    class URLSearchParamsWithoutSize extends URLSearchParams {
+      get size() {
+        return undefined
+      }
+    }
+
+    const path = `${base}rooms/practice-room`
+    const redirected = redirectFromNotFound(path)
+
+    expect(
+      restoreAtIndex(redirected, URLSearchParamsWithoutSize),
+    ).toHaveBeenCalledExactlyOnceWith(null, '', path)
+  })
   it('does not interpret ordinary queries or redirects outside the app', () => {
     expect(
       restoreAtIndex(new URL(`${base}?room=practice-room`, origin)),
