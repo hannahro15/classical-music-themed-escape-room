@@ -3,10 +3,13 @@ import { Link } from 'react-router'
 import './RoomsPage.css'
 import rooms from '../data/rooms.js'
 import { useGameProgress } from '../progress/useGameProgress'
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
 import SaveWarning from '../components/SaveWarning'
 
 function RoomsPage() {
   const { canSave, isRoomUnlocked, isSolved, reset } = useGameProgress()
+  const revealRef = useRef(null)
+  useRevealOnScroll(revealRef)
   const [showConfirmation, setShowConfirmation] = useState(false)
   const cancelButtonRef = useRef(null)
   const resetButtonRef = useRef(null)
@@ -34,7 +37,7 @@ function RoomsPage() {
   )
 
   return (
-    <main className="rooms-grid-container">
+    <main className="rooms-grid-container" ref={revealRef}>
       <header className="rooms-page-header">
         <button
           type="button"
@@ -84,7 +87,7 @@ function RoomsPage() {
           </dialog>
         ) : null}
       </header>
-      <h1>Select a Room</h1>
+      <h1 className="reveal">Select a Room</h1>
       <SaveWarning canSave={canSave} />
       <div className="rooms-grid">
         {rooms.map((room, index) => {
@@ -120,10 +123,15 @@ function RoomsPage() {
             </>
           )
 
+          const revealStyle = {
+            '--reveal-delay': `${(index % 3) * 100}ms`,
+          }
+
           return unlocked ? (
             <Link
               to={`/rooms/${room.id}`}
-              className={`room-card${isUpNext ? ' room-card-up-next' : ''}`}
+              className={`room-card reveal${isUpNext ? ' room-card-up-next' : ''}`}
+              style={revealStyle}
               key={room.id}
               aria-label={
                 isUpNext
@@ -138,7 +146,8 @@ function RoomsPage() {
             </Link>
           ) : (
             <div
-              className="room-card room-card-locked"
+              className="room-card room-card-locked reveal"
+              style={revealStyle}
               key={room.id}
               role="group"
               aria-label={`${room.title}, Locked`}
