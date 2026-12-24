@@ -106,6 +106,10 @@ Once I've agreed, only add files you have the right to share, and say where they
 
 Screenshots in your pull request description are fine, because they don't get added to the project.
 
+## Voluntary contributions
+
+All contributions are voluntary, and no payment is offered or accepted.
+
 ## Response times
 
 Response times vary depending on my schedule, but I'll do my best to reply to issues and pull requests within a reasonable time. Thanks for your patience!
