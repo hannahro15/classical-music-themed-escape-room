@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/classical-music-themed-escape-room/vite.svg" />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#1b1412" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -15,7 +16,7 @@
       const params = new URLSearchParams(location.search)
       const redirect = params.get('__spa_redirect')
       if (
-        params.size === 1 &&
+        [...params].length === 1 &&
         redirect &&
         redirect.startsWith(location.pathname) &&
         location.pathname.endsWith('/')
@@ -23,8 +24,8 @@
         history.replaceState(null, '', redirect)
       }
     </script>
-    <script type="module" crossorigin src="/classical-music-themed-escape-room/assets/index-Bj6tNzfO.js"></script>
-    <link rel="stylesheet" crossorigin href="/classical-music-themed-escape-room/assets/index-Bi6vNzPc.css">
+    <script type="module" crossorigin src="/classical-music-themed-escape-room/assets/index-DFU0OswF.js"></script>
+    <link rel="stylesheet" crossorigin href="/classical-music-themed-escape-room/assets/index-CF4aEjeR.css">
   </head>
   <body>
     <noscript>
