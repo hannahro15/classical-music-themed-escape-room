@@ -3,6 +3,7 @@ import {
   loadSolvedPuzzleIds,
   PROGRESS_STORAGE_KEY,
   PROGRESS_VERSION,
+  SAVE_RESULT,
   saveSolvedPuzzleIds,
 } from './progressStorage'
 
@@ -95,7 +96,7 @@ describe('saveSolvedPuzzleIds', () => {
 
     expect(
       saveSolvedPuzzleIds(['key-signature', 'piano-scales'], storage),
-    ).toBe(true)
+    ).toBe(SAVE_RESULT.SAVED)
 
     expect(JSON.parse(storage.getStored())).toEqual({
       version: PROGRESS_VERSION,
@@ -120,30 +121,53 @@ describe('saveSolvedPuzzleIds', () => {
     expect(loadSolvedPuzzleIds(storage)).toEqual([])
   })
 
-  it('returns false when writing storage fails', () => {
+  it('reports that saving failed when reading storage throws', () => {
     const storage = {
+      getItem() {
+        throw new Error('Storage is blocked')
+      },
+    }
+
+    expect(saveSolvedPuzzleIds(['key-signature'], storage)).toBe(
+      SAVE_RESULT.FAILED,
+    )
+  })
+
+  it('reports that saving failed when writing storage throws', () => {
+    const storage = {
+      getItem() {
+        return null
+      },
       setItem() {
         throw new Error('Storage is full')
       },
     }
 
-    expect(saveSolvedPuzzleIds(['key-signature'], storage)).toBe(false)
+    expect(saveSolvedPuzzleIds(['key-signature'], storage)).toBe(
+      SAVE_RESULT.FAILED,
+    )
+  })
+
+  it('gives saved, failed and newer save different results', () => {
+    expect(new Set(Object.values(SAVE_RESULT)).size).toBe(3)
   })
 })
 
 describe('saving across game versions', () => {
-  it('leaves a newer save untouched and reports that saving failed', () => {
+  it('leaves a newer save untouched and reports it', () => {
     const newerSave = savedProgress({ version: PROGRESS_VERSION + 1 })
     const storage = createStorage(newerSave)
 
-    expect(saveSolvedPuzzleIds([], storage)).toBe(false)
+    expect(saveSolvedPuzzleIds([], storage)).toBe(SAVE_RESULT.NEWER_SAVE)
     expect(storage.getStored()).toBe(newerSave)
   })
 
   it('updates a save with the current version', () => {
     const storage = createStorage(savedProgress())
 
-    expect(saveSolvedPuzzleIds(['piano-scales'], storage)).toBe(true)
+    expect(saveSolvedPuzzleIds(['piano-scales'], storage)).toBe(
+      SAVE_RESULT.SAVED,
+    )
     expect(JSON.parse(storage.getStored())).toEqual({
       version: PROGRESS_VERSION,
       solvedPuzzleIds: ['piano-scales'],
@@ -153,7 +177,9 @@ describe('saving across game versions', () => {
   it('replaces invalid JSON', () => {
     const storage = createStorage('oops')
 
-    expect(saveSolvedPuzzleIds(['key-signature'], storage)).toBe(true)
+    expect(saveSolvedPuzzleIds(['key-signature'], storage)).toBe(
+      SAVE_RESULT.SAVED,
+    )
     expect(JSON.parse(storage.getStored())).toEqual({
       version: PROGRESS_VERSION,
       solvedPuzzleIds: ['key-signature'],

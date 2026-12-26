@@ -2,12 +2,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import './RoomsPage.css'
 import rooms from '../data/rooms.js'
+import { SAVE_RESULT } from '../progress/progressStorage'
 import { useGameProgress } from '../progress/useGameProgress'
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
 import SaveWarning from '../components/SaveWarning'
 
 function RoomsPage() {
-  const { canSave, isRoomUnlocked, isSolved, reset } = useGameProgress()
+  const { saveResult, isRoomUnlocked, isSolved, reset } = useGameProgress()
   const revealRef = useRef(null)
   useRevealOnScroll(revealRef)
   const [showConfirmation, setShowConfirmation] = useState(false)
@@ -43,6 +44,7 @@ function RoomsPage() {
           type="button"
           className="reset-progress-button"
           ref={resetButtonRef}
+          disabled={saveResult === SAVE_RESULT.NEWER_SAVE}
           aria-haspopup="dialog"
           aria-expanded={showConfirmation}
           aria-controls={showConfirmation ? 'reset-confirmation' : undefined}
@@ -88,7 +90,7 @@ function RoomsPage() {
         ) : null}
       </header>
       <h1 className="reveal">Select a Room</h1>
-      <SaveWarning canSave={canSave} />
+      <SaveWarning saveResult={saveResult} />
       <div className="rooms-grid">
         {rooms.map((room, index) => {
           const unlocked = isRoomUnlocked(room.id)

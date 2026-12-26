@@ -23,6 +23,11 @@
   cursor: pointer;
 }
 
+.reset-progress-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .reset-progress-button:focus-visible,
 .reset-confirmation button:focus-visible {
   outline: 3px solid #fff;

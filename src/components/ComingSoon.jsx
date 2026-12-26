@@ -8,7 +8,7 @@ import styles from './ComingSoon.module.css'
 
 function ComingSoon() {
   const { roomId } = useParams()
-  const { canSave } = useGameProgress()
+  const { saveResult } = useGameProgress()
   const room = rooms.find((item) => item.id === roomId)
   const revealRef = useRef(null)
   useRevealOnScroll(revealRef)
@@ -22,7 +22,7 @@ function ComingSoon() {
 
             <h1>{room.title} is coming soon!</h1>
 
-            <SaveWarning canSave={canSave} />
+            <SaveWarning saveResult={saveResult} />
 
             <img className={styles.comingSoonImage} src={room.image} alt="" />
 
