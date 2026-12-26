@@ -1,15 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import rooms from '../data/rooms'
 import { isRoomUnlocked as isRoomUnlockedInCore } from './progress'
-import { loadSolvedPuzzleIds, saveSolvedPuzzleIds } from './progressStorage'
+import {
+  loadSolvedPuzzleIds,
+  SAVE_RESULT,
+  saveSolvedPuzzleIds,
+} from './progressStorage'
 import GameProgressContext from './useGameProgress'
 
 function GameProgressProvider({ children }) {
   const [solvedPuzzleIds, setSolvedPuzzleIds] = useState(loadSolvedPuzzleIds)
-  const [canSave, setCanSave] = useState(true)
+  const [saveResult, setSaveResult] = useState(SAVE_RESULT.SAVED)
 
   useEffect(() => {
-    setCanSave(saveSolvedPuzzleIds(solvedPuzzleIds))
+    setSaveResult(saveSolvedPuzzleIds(solvedPuzzleIds))
   }, [solvedPuzzleIds])
 
   const solve = useCallback((puzzleId) => {
@@ -19,7 +23,14 @@ function GameProgressProvider({ children }) {
   }, [])
 
   const reset = useCallback(() => {
-    setSolvedPuzzleIds([])
+    const result = saveSolvedPuzzleIds([])
+    setSaveResult(result)
+
+    // Another tab may have saved from a newer version since the last save here.
+    // That save isn't cleared, so don't make it look as if it was.
+    if (result !== SAVE_RESULT.NEWER_SAVE) {
+      setSolvedPuzzleIds([])
+    }
   }, [])
 
   const value = useMemo(() => {
@@ -36,8 +47,8 @@ function GameProgressProvider({ children }) {
       return isRoomUnlockedInCore(rooms, roomId, solvedPuzzleIds)
     }
 
-    return { canSave, isRoomUnlocked, isSolved, solve, reset }
-  }, [canSave, solvedPuzzleIds, solve, reset])
+    return { saveResult, isRoomUnlocked, isSolved, solve, reset }
+  }, [saveResult, solvedPuzzleIds, solve, reset])
 
   return (
     <GameProgressContext.Provider value={value}>

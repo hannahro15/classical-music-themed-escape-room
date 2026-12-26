@@ -4,7 +4,7 @@ import SaveWarning from './SaveWarning'
 import styles from './RoomHeader.module.css'
 
 function RoomHeader({ title, children }) {
-  const { canSave } = useGameProgress()
+  const { saveResult } = useGameProgress()
 
   return (
     <>
@@ -17,7 +17,7 @@ function RoomHeader({ title, children }) {
 
         {children ? <div className={styles.roomActions}>{children}</div> : null}
       </header>
-      <SaveWarning canSave={canSave} />
+      <SaveWarning saveResult={saveResult} />
     </>
   )
 }

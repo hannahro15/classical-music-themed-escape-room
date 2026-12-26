@@ -1,6 +1,14 @@
 export const PROGRESS_STORAGE_KEY = 'classical-music-escape-room-progress'
 export const PROGRESS_VERSION = 1
 
+export const SAVE_RESULT = {
+  SAVED: 'saved',
+  // Storage is blocked or full.
+  FAILED: 'failed',
+  // The stored save is from a newer version of the game, so it was left alone.
+  NEWER_SAVE: 'newer-save',
+}
+
 function isSavedProgress(value) {
   return (
     value !== null &&
@@ -49,7 +57,7 @@ export function saveSolvedPuzzleIds(solvedPuzzleIds, storage) {
       typeof parsed?.version === 'number' &&
       parsed.version > PROGRESS_VERSION
     ) {
-      return false
+      return SAVE_RESULT.NEWER_SAVE
     }
 
     store.setItem(
@@ -59,9 +67,9 @@ export function saveSolvedPuzzleIds(solvedPuzzleIds, storage) {
         solvedPuzzleIds,
       }),
     )
-    return true
+    return SAVE_RESULT.SAVED
   } catch {
     // The game keeps working in memory if storage is blocked or full.
-    return false
+    return SAVE_RESULT.FAILED
   }
 }
