@@ -9,7 +9,9 @@ function HomePage() {
 
   return (
     <main className="home-page" ref={revealRef}>
-      <h1 tabIndex={-1} className="reveal">Classical Music Themed Escape room</h1>
+      <h1 tabIndex={-1} className="reveal">
+        Classical Music Themed Escape room
+      </h1>
 
       <p className="reveal" style={{ '--reveal-delay': '120ms' }}>
         Tonight is your big concert. You've come to the old conservatory early

@@ -136,7 +136,7 @@ In `ExampleRoom.module.css`:
 
 ```css
 .roomContainer {
-    padding: var(--space-3);
+  padding: var(--space-3);
 }
 ```
 
