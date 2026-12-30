@@ -13,7 +13,9 @@ function RoomHeader({ title, children }) {
           ← Back to rooms
         </Link>
 
-        <h1 tabIndex={-1} className={styles.roomTitle}>{title}</h1>
+        <h1 tabIndex={-1} className={styles.roomTitle}>
+          {title}
+        </h1>
 
         {children ? <div className={styles.roomActions}>{children}</div> : null}
       </header>
