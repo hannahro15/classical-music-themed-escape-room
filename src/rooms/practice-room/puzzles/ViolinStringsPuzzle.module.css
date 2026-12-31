@@ -301,5 +301,9 @@
 @media (max-height: 480px) {
   .violinContainer {
     transform: scale(0.7);
+    /* Shrink from the top and drop the 126px the scale leaves empty
+       below the 420px drawing, so it does not start too low. */
+    transform-origin: top center;
+    margin: 0 auto -126px;
   }
 }

@@ -85,6 +85,14 @@
   min-height: 0;
 }
 
+/* On short screens (a phone held sideways) the 300px minimum pushes the
+   contents past the bottom of the box, so let the body shrink and scroll. */
+@media (max-height: 480px) {
+  .modalBody {
+    min-height: 0;
+  }
+}
+
 @media (max-width: 768px) {
   .modalContent {
     max-width: 90%;
