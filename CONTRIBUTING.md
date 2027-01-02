@@ -66,7 +66,7 @@ You'll need [Node.js](https://nodejs.org/) v20.19+ or v22.12+.
    ```
 
 3. Keep each pull request to one issue that's been assigned to you, and keep it small.
-4. If you add or change a puzzle, double-check the music theory (note names, key signatures, clefs) before opening a pull request.
+4. If you add or change a puzzle, read the [Puzzle Guide](PUZZLES.md) (contains spoilers) to check how it fits into the room's order and progression, and double-check the music theory (note names, key signatures, clefs) before opening a pull request.
 5. Check your change works on a phone-sized screen and using only a keyboard.
 6. Write short commit messages in the present tense, for example `Add a footer with the image credit`.
 7. Run Prettier before opening a pull request:

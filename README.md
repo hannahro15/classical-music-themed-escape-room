@@ -83,6 +83,8 @@ Commit your changes first. The deploy stops with "Commit your changes before dep
 
 Each room should have its own folder inside `src/rooms/`. The folder name must match the room's ID defined in `src/data/rooms.js`.
 
+Before building or updating puzzles, read the [Puzzle Guide](PUZZLES.md) (contains spoilers) to understand the planned puzzle order and progression for the first three rooms.
+
 For example, the `practice-room` folder contains the room component, its CSS Module stylesheet, and all its puzzle components:
 
 ```text
